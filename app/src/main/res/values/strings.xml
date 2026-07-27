@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">炉石错峰提醒助手</string>
+    <string name="status_idle">服务未运行</string>
+</resources>
