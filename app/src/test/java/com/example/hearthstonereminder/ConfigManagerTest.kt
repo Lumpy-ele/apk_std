@@ -32,7 +32,9 @@ class ConfigManagerTest {
         assertEquals(0L, config.targetQQ)
         assertTrue(config.notifyOnStart)
         assertFalse(config.notifyOnEnd)
-        assertEquals(5000L, config.pollIntervalMs)
+        assertEquals(30000L, config.pollIntervalMs)
+        assertEquals(5000L, config.pollIntervalFallbackMs)
+        assertTrue(config.accessibilityEnabled)
     }
 
     @Test
@@ -65,7 +67,9 @@ class ConfigManagerTest {
             targetQQ = 1234567890L,
             notifyOnStart = false,
             notifyOnEnd = true,
-            pollIntervalMs = 8000L
+            pollIntervalMs = 8000L,
+            pollIntervalFallbackMs = 4000L,
+            accessibilityEnabled = false
         )
 
         configManager.saveConfig(original)
@@ -93,7 +97,9 @@ class ConfigManagerTest {
                 targetQQ = 111L,
                 notifyOnStart = true,
                 notifyOnEnd = false,
-                pollIntervalMs = 3000L
+                pollIntervalMs = 3000L,
+                pollIntervalFallbackMs = 2000L,
+                accessibilityEnabled = true
             )
         )
         configManager.saveConfig(
@@ -102,7 +108,9 @@ class ConfigManagerTest {
                 targetQQ = 222L,
                 notifyOnStart = false,
                 notifyOnEnd = true,
-                pollIntervalMs = 7000L
+                pollIntervalMs = 7000L,
+                pollIntervalFallbackMs = 6000L,
+                accessibilityEnabled = false
             )
         )
 
@@ -112,6 +120,8 @@ class ConfigManagerTest {
         assertFalse(loaded.notifyOnStart)
         assertTrue(loaded.notifyOnEnd)
         assertEquals(7000L, loaded.pollIntervalMs)
+        assertEquals(6000L, loaded.pollIntervalFallbackMs)
+        assertFalse(loaded.accessibilityEnabled)
     }
 
     @Test
@@ -141,7 +151,9 @@ class ConfigManagerTest {
                 targetQQ = 9876543210L,
                 notifyOnStart = false,
                 notifyOnEnd = true,
-                pollIntervalMs = 10000L
+                pollIntervalMs = 10000L,
+                pollIntervalFallbackMs = 3000L,
+                accessibilityEnabled = false
             )
         )
 
@@ -153,6 +165,8 @@ class ConfigManagerTest {
         assertFalse(loaded.notifyOnStart)
         assertTrue(loaded.notifyOnEnd)
         assertEquals(10000L, loaded.pollIntervalMs)
+        assertEquals(3000L, loaded.pollIntervalFallbackMs)
+        assertFalse(loaded.accessibilityEnabled)
         assertTrue(newManager.isConfigured())
     }
 

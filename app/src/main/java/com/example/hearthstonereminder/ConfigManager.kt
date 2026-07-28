@@ -23,6 +23,8 @@ class ConfigManager(private val prefs: SharedPreferences) {
             .putBoolean(KEY_NOTIFY_ON_START, config.notifyOnStart)
             .putBoolean(KEY_NOTIFY_ON_END, config.notifyOnEnd)
             .putLong(KEY_POLL_INTERVAL_MS, config.pollIntervalMs)
+            .putLong(KEY_POLL_INTERVAL_FALLBACK_MS, config.pollIntervalFallbackMs)
+            .putBoolean(KEY_ACCESSIBILITY_ENABLED, config.accessibilityEnabled)
             .apply()
     }
 
@@ -36,7 +38,12 @@ class ConfigManager(private val prefs: SharedPreferences) {
             targetQQ = prefs.getLong(KEY_TARGET_QQ, 0L),
             notifyOnStart = prefs.getBoolean(KEY_NOTIFY_ON_START, true),
             notifyOnEnd = prefs.getBoolean(KEY_NOTIFY_ON_END, false),
-            pollIntervalMs = prefs.getLong(KEY_POLL_INTERVAL_MS, DEFAULT_POLL_INTERVAL_MS)
+            pollIntervalMs = prefs.getLong(KEY_POLL_INTERVAL_MS, DEFAULT_POLL_INTERVAL_MS),
+            pollIntervalFallbackMs = prefs.getLong(
+                KEY_POLL_INTERVAL_FALLBACK_MS,
+                DEFAULT_POLL_INTERVAL_FALLBACK_MS
+            ),
+            accessibilityEnabled = prefs.getBoolean(KEY_ACCESSIBILITY_ENABLED, DEFAULT_ACCESSIBILITY_ENABLED)
         )
     }
 
@@ -64,8 +71,12 @@ class ConfigManager(private val prefs: SharedPreferences) {
         private const val KEY_NOTIFY_ON_START = "notify_on_start"
         private const val KEY_NOTIFY_ON_END = "notify_on_end"
         private const val KEY_POLL_INTERVAL_MS = "poll_interval_ms"
+        private const val KEY_POLL_INTERVAL_FALLBACK_MS = "poll_interval_fallback_ms"
+        private const val KEY_ACCESSIBILITY_ENABLED = "accessibility_enabled"
 
-        private const val DEFAULT_POLL_INTERVAL_MS = 5000L
+        private const val DEFAULT_POLL_INTERVAL_MS = 30000L
+        private const val DEFAULT_POLL_INTERVAL_FALLBACK_MS = 5000L
+        private const val DEFAULT_ACCESSIBILITY_ENABLED = true
 
         /** 生产环境通过 [Context] 创建实例。 */
         fun create(context: Context): ConfigManager {

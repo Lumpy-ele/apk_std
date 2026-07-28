@@ -63,12 +63,16 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        val current = configManager.loadConfig()
         val config = Config(
             botBaseUrl = botUrl,
             targetQQ = targetQQ,
             notifyOnStart = swNotifyOnStart.isChecked,
             notifyOnEnd = swNotifyOnEnd.isChecked,
-            pollIntervalMs = configManager.loadConfig().pollIntervalMs
+            // 保留运行时字段，避免保存基础配置时被默认值覆盖
+            pollIntervalMs = current.pollIntervalMs,
+            pollIntervalFallbackMs = current.pollIntervalFallbackMs,
+            accessibilityEnabled = current.accessibilityEnabled
         )
         configManager.saveConfig(config)
 
