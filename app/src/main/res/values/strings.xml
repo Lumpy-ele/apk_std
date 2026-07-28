@@ -1,4 +1,16 @@
 <resources>
     <string name="app_name">炉石错峰提醒助手</string>
     <string name="status_idle">服务未运行</string>
+
+    <!-- 配置界面 -->
+    <string name="config_section_title">通知配置</string>
+    <string name="bot_url_label">QQ 机器人地址</string>
+    <string name="bot_url_hint">如：http://192.168.1.100:5700</string>
+    <string name="target_qq_label">对方 QQ 号</string>
+    <string name="target_qq_hint">输入对方 QQ 号</string>
+    <string name="notify_on_start_label">游戏开始时通知</string>
+    <string name="notify_on_end_label">游戏结束时通知</string>
+    <string name="save_config">保存配置</string>
+    <string name="config_saved">配置已保存</string>
+    <string name="config_invalid">请填写机器人地址和 QQ 号</string>
 </resources>
